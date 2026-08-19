@@ -2,14 +2,17 @@ EntityInspector = EntityInspector or {}
 EntityInspector._lifecycleBindGeneration =
     tonumber(EntityInspector._lifecycleBindGeneration) or 0
 
-local MOD = "EntityInspector"
+Script.ReloadScript("Scripts/EntityInspector/debug.lua")
+Script.ReloadScript("Scripts/EntityInspector/formatter.lua")
+Script.ReloadScript("Scripts/EntityInspector/inspect.lua")
+Script.ReloadScript("Scripts/EntityInspector/targeting.lua")
+Script.ReloadScript("Scripts/EntityInspector/commands.lua")
 
-local function log(message)
-    System.LogAlways("[" .. MOD .. "] " .. tostring(message))
-end
+local Debug = EntityInspector.Debug
 
 function EntityInspector.OnGameplayStarted()
-    log("Initialized on ongameplaystarted")
+    Debug.Log("Initialized on ongameplaystarted")
+    EntityInspector.Commands.Register()
 end
 
 function EntityInspector.BindLifecycleEvents(maxTries, delayMs)
@@ -49,7 +52,7 @@ function EntityInspector.BindLifecycleEvents(maxTries, delayMs)
                 return true
             end
 
-            log("listener bind failed: " .. tostring(result))
+            Debug.Log("listener bind failed: " .. tostring(result))
         end
 
         if tries < maxTries and Script and type(Script.SetTimer) == "function" then
@@ -57,7 +60,7 @@ function EntityInspector.BindLifecycleEvents(maxTries, delayMs)
             return false
         end
 
-        log("listener unavailable")
+        Debug.Log("listener unavailable")
         return false
     end
 
@@ -67,4 +70,5 @@ end
 
 function EntityInspector.Bootstrap()
     EntityInspector._booted = true
+    EntityInspector.Commands.Register()
 end
