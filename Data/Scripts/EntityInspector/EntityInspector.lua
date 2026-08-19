@@ -1,33 +1,33 @@
-KCD2Inspector = KCD2Inspector or {}
-KCD2Inspector._lifecycleBindGeneration =
-    tonumber(KCD2Inspector._lifecycleBindGeneration) or 0
+EntityInspector = EntityInspector or {}
+EntityInspector._lifecycleBindGeneration =
+    tonumber(EntityInspector._lifecycleBindGeneration) or 0
 
-local MOD = "KCD2Inspector"
+local MOD = "EntityInspector"
 
 local function log(message)
     System.LogAlways("[" .. MOD .. "] " .. tostring(message))
 end
 
-function KCD2Inspector.OnGameplayStarted()
+function EntityInspector.OnGameplayStarted()
     log("Initialized on ongameplaystarted")
 end
 
-function KCD2Inspector.BindLifecycleEvents(maxTries, delayMs)
-    if KCD2Inspector._lifecycleBound then
+function EntityInspector.BindLifecycleEvents(maxTries, delayMs)
+    if EntityInspector._lifecycleBound then
         return true
     end
 
     maxTries = tonumber(maxTries) or 50
     delayMs = tonumber(delayMs) or 100
 
-    KCD2Inspector._lifecycleBindGeneration =
-        KCD2Inspector._lifecycleBindGeneration + 1
-    local bindGeneration = KCD2Inspector._lifecycleBindGeneration
+    EntityInspector._lifecycleBindGeneration =
+        EntityInspector._lifecycleBindGeneration + 1
+    local bindGeneration = EntityInspector._lifecycleBindGeneration
     local tries = 0
 
     local function attempt()
-        if KCD2Inspector._lifecycleBound or
-                bindGeneration ~= KCD2Inspector._lifecycleBindGeneration then
+        if EntityInspector._lifecycleBound or
+                bindGeneration ~= EntityInspector._lifecycleBindGeneration then
             return
         end
 
@@ -38,14 +38,14 @@ function KCD2Inspector.BindLifecycleEvents(maxTries, delayMs)
         if available then
             local ok, result = pcall(
                 UIAction.RegisterEventSystemListener,
-                KCD2Inspector,
+                EntityInspector,
                 "System",
                 "OnGameplayStarted",
                 "OnGameplayStarted"
             )
 
             if ok then
-                KCD2Inspector._lifecycleBound = true
+                EntityInspector._lifecycleBound = true
                 return true
             end
 
@@ -62,9 +62,9 @@ function KCD2Inspector.BindLifecycleEvents(maxTries, delayMs)
     end
 
     attempt()
-    return KCD2Inspector._lifecycleBound == true
+    return EntityInspector._lifecycleBound == true
 end
 
-function KCD2Inspector.Bootstrap()
-    KCD2Inspector._booted = true
+function EntityInspector.Bootstrap()
+    EntityInspector._booted = true
 end

@@ -1,7 +1,7 @@
 <kcd_mod>
   <info>
-    <name>KCD2 Inspector</name>
-    <modid>kcd2inspector</modid>
+    <name>Entity Inspector</name>
+    <modid>entityinspector</modid>
     <description>Inspect entities in the world</description>
     <author>hoskope</author>
     <version>1.0.0</version>

@@ -1,5 +1,5 @@
-# KCD2 Inspector
+# Entity Inspector
 
-Minimal KCD2 Inspector skeleton. It binds `System.OnGameplayStarted` and logs:
+Minimal Entity Inspector skeleton. It binds `System.OnGameplayStarted` and logs:
 
-`[KCD2Inspector] Initialized on ongameplaystarted`
+`[EntityInspector] Initialized on ongameplaystarted`
