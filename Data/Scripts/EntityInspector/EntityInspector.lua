@@ -6,6 +6,12 @@ Script.ReloadScript("Scripts/EntityInspector/debug.lua")
 Script.ReloadScript("Scripts/EntityInspector/formatter.lua")
 Script.ReloadScript("Scripts/EntityInspector/inspect.lua")
 Script.ReloadScript("Scripts/EntityInspector/targeting.lua")
+Script.ReloadScript("Scripts/EntityInspector/stash.lua")
+Script.ReloadScript("Scripts/EntityInspector/generic.lua")
+Script.ReloadScript("Scripts/EntityInspector/registry.lua")
+Script.ReloadScript("Scripts/EntityInspector/rttr.lua")
+Script.ReloadScript("Scripts/EntityInspector/inventory.lua")
+Script.ReloadScript("Scripts/EntityInspector/environment_probe.lua")
 Script.ReloadScript("Scripts/EntityInspector/commands.lua")
 
 local Debug = EntityInspector.Debug
@@ -13,6 +19,7 @@ local Debug = EntityInspector.Debug
 function EntityInspector.OnGameplayStarted()
     Debug.Log("Initialized on ongameplaystarted")
     EntityInspector.Commands.Register()
+    EntityInspector.EnvironmentProbe.Register()
 end
 
 function EntityInspector.BindLifecycleEvents(maxTries, delayMs)
@@ -71,4 +78,5 @@ end
 function EntityInspector.Bootstrap()
     EntityInspector._booted = true
     EntityInspector.Commands.Register()
+    EntityInspector.EnvironmentProbe.Register()
 end
