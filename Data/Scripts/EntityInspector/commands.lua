@@ -8,6 +8,12 @@ local COMMANDS = {
     { name = "ki_help", desc = "List Entity Inspector commands" },
     { name = "ki_status", desc = "Show Entity Inspector diagnostic status" },
     { name = "ki_inspect", desc = "Raycast forward and print selected inspector summary" },
+    { name = "ki_model", desc = "Raycast forward and print model path candidates for selected entity" },
+    { name = "ki_hit_model", desc = "Raycast forward and inspect model candidates on the raw hit object" },
+    { name = "ki_model_near [radius] [term]", desc = "List nearby loaded entities with model candidates" },
+    { name = "ki_model_misc [radius] [term]", desc = "List nearby prop-like entities with asset model paths, filtering utility actors/triggers" },
+    { name = "ki_preview_model <model> [material]", desc = "Spawn a temporary BasicEntity preview for a model path" },
+    { name = "ki_preview_clear", desc = "Remove temporary model preview entities spawned by Entity Inspector" },
     { name = "ki_raw [path]", desc = "Bounded inspection of selected entity or nested path" },
     { name = "ki_keys [path]", desc = "Bounded top-level fingerprint and callables for entity/path" },
     { name = "ki_get <path>", desc = "Read an entity path such as inventory or Properties.Database" },
@@ -144,6 +150,40 @@ end
 
 function Commands.Inspect()
     inspectSelected("inspect", false)
+end
+
+function Commands.Model()
+    local info = selectedInfo("model")
+    if info == nil then return end
+    EntityInspector.ModelInspect.Log(info)
+    Debug.Log("model command end")
+end
+
+function Commands.HitModel()
+    local info = selectedInfo("hit-model")
+    if info == nil then return end
+    EntityInspector.ModelInspect.LogHit(info)
+    Debug.Log("hit-model command end")
+end
+
+function Commands.ModelNear(line)
+    local cleanLine = loggedCommandLine("ki_model_near", line)
+    EntityInspector.ModelInspect.LogNearby(cleanLine)
+end
+
+function Commands.ModelMisc(line)
+    local cleanLine = loggedCommandLine("ki_model_misc", line)
+    EntityInspector.ModelInspect.LogMiscNearby(cleanLine)
+end
+
+function Commands.PreviewModel(line)
+    local cleanLine = loggedCommandLine("ki_preview_model", line)
+    EntityInspector.Preview.Spawn(cleanLine)
+end
+
+function Commands.PreviewClear()
+    Debug.Log("command=ki_preview_clear rawArg=\"\" normalizedArg=\"\"")
+    EntityInspector.Preview.Clear()
 end
 
 function Commands.Raw(path)
@@ -319,6 +359,12 @@ function Commands.Register()
     registerCommand("ki_help", "EntityInspector.Commands.Help()", "List Entity Inspector commands")
     registerCommand("ki_status", "EntityInspector.Commands.Status()", "Show Entity Inspector diagnostic status")
     registerCommand("ki_inspect", "EntityInspector.Commands.Inspect()", "Raycast forward and print selected inspector summary")
+    registerCommand("ki_model", "EntityInspector.Commands.Model()", "Raycast forward and print model path candidates for selected entity")
+    registerCommand("ki_hit_model", "EntityInspector.Commands.HitModel()", "Raycast forward and inspect model candidates on the raw hit object")
+    registerCommand("ki_model_near", "EntityInspector.Commands.ModelNear([[%line]])", "List nearby loaded entities with model candidates")
+    registerCommand("ki_model_misc", "EntityInspector.Commands.ModelMisc([[%line]])", "List nearby prop-like entities with asset model paths, filtering utility actors/triggers")
+    registerCommand("ki_preview_model", "EntityInspector.Commands.PreviewModel([[%line]])", "Spawn a temporary BasicEntity preview for a model path")
+    registerCommand("ki_preview_clear", "EntityInspector.Commands.PreviewClear()", "Remove temporary model preview entities spawned by Entity Inspector")
     registerCommand("ki_raw", "EntityInspector.Commands.Raw([[%line]])", "Bounded inspection of selected entity/path")
     registerCommand("ki_keys", "EntityInspector.Commands.Keys([[%line]])", "List fields/callables for selected entity/path")
     registerCommand("ki_get", "EntityInspector.Commands.GetPath([[%line]])", "Read an entity path, for example: ki_get Properties.foo")
@@ -342,14 +388,6 @@ function Commands.Register()
     registerCommand("ki_cmp", "EntityInspector.Commands.Compare()", "Compare captured A and B normalized data")
 
     EntityInspector._commandsRegistered = true
-    Debug.Log("commands registered names=ki_help,ki_status,ki_inspect,ki_raw,ki_keys,ki_get,ki_find,ki_rttr,ki_identity,ki_inventory,ki_item,ki_env_locations,ki_env_audio,ki_env_location,ki_env_location_probe,ki_env_near_audio,ki_env_entities,ki_env_entities_raw,ki_stash_owner,ki_stash,ki_stash_raw,ki_cmp_a,ki_cmp_b,ki_cmp")
+    Debug.Log("commands registered names=ki_help,ki_status,ki_inspect,ki_model,ki_hit_model,ki_model_near,ki_model_misc,ki_preview_model,ki_preview_clear,ki_raw,ki_keys,ki_get,ki_find,ki_rttr,ki_identity,ki_inventory,ki_item,ki_env_locations,ki_env_audio,ki_env_location,ki_env_location_probe,ki_env_near_audio,ki_env_entities,ki_env_entities_raw,ki_stash_owner,ki_stash,ki_stash_raw,ki_cmp_a,ki_cmp_b,ki_cmp")
     return true
 end
-
-
-
-
-
-
-
-
